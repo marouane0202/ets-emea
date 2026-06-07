@@ -1,0 +1,107 @@
+[
+  {
+    "language": "English",
+    "date": "2026-07-01",
+    "time": "09:00",
+    "location": "Room 101",
+    "numberOfSeats": 20
+  },
+  {
+    "language": "French",
+    "date": "2026-07-02",
+    "time": "10:30",
+    "location": "Room 102",
+    "numberOfSeats": 18
+  },
+  {
+    "language": "Arabic",
+    "date": "2026-07-03",
+    "time": "14:00",
+    "location": "Room 201",
+    "numberOfSeats": 22
+  },
+  {
+    "language": "Spanish",
+    "date": "2026-07-06",
+    "time": "09:30",
+    "location": "Room 202",
+    "numberOfSeats": 16
+  },
+  {
+    "language": "German",
+    "date": "2026-07-07",
+    "time": "11:00",
+    "location": "Room 301",
+    "numberOfSeats": 15
+  },
+  {
+    "language": "Italian",
+    "date": "2026-07-08",
+    "time": "13:30",
+    "location": "Room 302",
+    "numberOfSeats": 17
+  },
+  {
+    "language": "English",
+    "date": "2026-07-09",
+    "time": "15:00",
+    "location": "Training Lab A",
+    "numberOfSeats": 24
+  },
+  {
+    "language": "French",
+    "date": "2026-07-10",
+    "time": "08:30",
+    "location": "Training Lab B",
+    "numberOfSeats": 20
+  },
+  {
+    "language": "Arabic",
+    "date": "2026-07-13",
+    "time": "10:00",
+    "location": "Conference Room",
+    "numberOfSeats": 30
+  },
+  {
+    "language": "English",
+    "date": "2026-07-14",
+    "time": "16:00",
+    "location": "Room 101",
+    "numberOfSeats": 12
+  },
+  {
+    "language": "French",
+    "date": "2026-07-15",
+    "time": "12:00",
+    "location": "Room 102",
+    "numberOfSeats": 14
+  },
+  {
+    "language": "Spanish",
+    "date": "2026-07-16",
+    "time": "09:00",
+    "location": "Room 201",
+    "numberOfSeats": 18
+  },
+  {
+    "language": "German",
+    "date": "2026-07-17",
+    "time": "14:30",
+    "location": "Room 202",
+    "numberOfSeats": 16
+  },
+  {
+    "language": "Arabic",
+    "date": "2026-07-20",
+    "time": "11:30",
+    "location": "Training Lab A",
+    "numberOfSeats": 25
+  },
+  {
+    "language": "Italian",
+    "date": "2026-07-21",
+    "time": "15:30",
+    "location": "Training Lab B",
+    "numberOfSeats": 19
+  }
+]

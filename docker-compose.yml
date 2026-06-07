@@ -1,0 +1,65 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGODB_DB:-app}
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USERNAME:-}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD:-}
+    # No ports: mapping — MongoDB is internal only; expose only through the backend service.
+    volumes:
+      - mongodb_data:/data/db
+
+  backend:
+    build:
+      context: ./reservation-backend
+      dockerfile: Dockerfile
+    depends_on:
+      - mongodb
+    environment:
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017}
+      MONGODB_DB: ${MONGODB_DB:-app}
+      APP_ENV: prod
+      APP_DEBUG: 0
+      
+    command: >
+      bash -lc "
+        mkdir -p var/cache var/log config/jwt;
+        if [ ! -f config/jwt/private.pem ] || [ ! -f config/jwt/public.pem ]; then
+          openssl genpkey -out config/jwt/private.pem -aes256 -algorithm rsa -pkeyopt rsa_keygen_bits:4096 -pass env:JWT_PASSPHRASE;
+          openssl pkey -in config/jwt/private.pem -out config/jwt/public.pem -pubout -passin env:JWT_PASSPHRASE;
+        fi;
+        if [ ! -f vendor/autoload_runtime.php ]; then
+          composer install --no-interaction --prefer-dist --optimize-autoloader;
+        fi;
+        APP_DEBUG=0 php bin/console cache:warmup --no-debug --no-interaction;
+        for i in $$(seq 1 30); do
+          APP_DEBUG=0 php bin/console doctrine:mongodb:schema:update --no-debug --no-interaction;
+          APP_DEBUG=0 php bin/console app:seed-sessions --no-debug && break;
+          if [ $$i -eq 30 ]; then exit 1; fi;
+          sleep 2;
+        done;
+        php -S 0.0.0.0:8000 -t public public/index.php
+      "
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./reservation-backend:/var/www/html:cached
+
+  frontend:
+    build:
+      context: ./reservation-frontend
+      dockerfile: Dockerfile
+    depends_on:
+      - backend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./reservation-frontend:/usr/src/app:cached
+      - /usr/src/app/node_modules
+      - /usr/src/app/.next
+
+volumes:
+  mongodb_data:
